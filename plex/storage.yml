@@ -1,0 +1,26 @@
+# the volumes these bind to are in homestead-infrastructure
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: plex-config
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: proxmox
+  volumeName: plex-config
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: plex-media
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs
+  volumeName: plex-media
+  resources:
+    requests:
+      storage: 500Gi
